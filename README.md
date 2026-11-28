@@ -1,4 +1,5 @@
 # A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model
+Research record: [A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model](https://supermatics.io/research/multimode-holstein-hubbard-pair-bound).
 
 Davis Rens  
 SuperMatics Inc.  

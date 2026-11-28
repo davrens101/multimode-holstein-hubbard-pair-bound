@@ -10,6 +10,7 @@ authors:
     affiliation: SuperMatics Inc.
     orcid: 'https://orcid.org/0000-0001-5839-5197'
 doi: 10.5281/zenodo.24384463
+url: https://supermatics.io/research/multimode-holstein-hubbard-pair-bound
 repository-code: 'https://github.com/SuperMatics-Inc/multimode-holstein-hubbard-pair-bound'
 preferred-citation:
   type: article

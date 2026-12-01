@@ -13,7 +13,7 @@ Added a plain-language Overview before the model, kept both headline theorem sta
 
 - Original source (`origin/main:paper/main.tex`) built locally: 6 pages.
 - Revised PDF: `_readable/revised/main.pdf`, 10 pages; 158,710 bytes. Build used `SOURCE_DATE_EPOCH=1796089386` (the `c85acfc` commit timestamp).
-- Revised PDF SHA-256: `b962f4dc995c2d53bd3eca880853ed2dd66caf5cfd60b3f94dac9d4a59423ec`
+- Revised PDF SHA-256: `b962f4dc995c2d53bd3aeca880853ed2dd66caf5cfd60b3f94dac9d4a59423ec`
 - The revised PDF is kept under `_readable/`, not added as a release artifact because this repository does not track a manuscript PDF.
 
 ## Theorem-like statement verbatim check

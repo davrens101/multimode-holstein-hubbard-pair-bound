@@ -2,7 +2,7 @@
 
 ## Manuscript changes
 
-Added a plain-language Overview before the model, kept both headline theorem statements in the main text, and added the complete-conditions Results at a glance table. The proof details remain in the appendices: Appendix A (local bound), Appendix B (orthogonal-force reduction), Appendix C (nonlocal witnesses), and Appendix D (finite checks and unresolved questions). No mathematical statement was removed or altered. The Section 1 Organisation paragraph maps Sections 2 to 4 and Appendices A to D. Distinct sites are introduced before Figure 1; Figure 2 appears before Section 3, with Theorem 2 and its proof sketch together.
+Added a plain-language Overview before the model, kept both headline theorem statements in the main text, and added the complete-conditions Results at a glance table. The proof details remain in the appendices: Appendix A (local bound), Appendix B (orthogonal-force reduction), Appendix C (nonlocal witnesses), and Appendix D (finite checks and unresolved questions). No mathematical statement was removed or altered. The Section 1 Organisation paragraph maps Sections 2 to 4 and Appendices A to D. Distinct sites are introduced before Figure 1; float barriers keep Figure 1 before Theorem 1 and Figure 2 before Section 3, with Theorem 2 and its proof sketch together.
 
 ## Figures
 
@@ -12,8 +12,8 @@ Added a plain-language Overview before the model, kept both headline theorem sta
 ## Build and pages
 
 - Original source (`origin/main:paper/main.tex`) built locally: 6 pages.
-- Revised PDF: `_readable/revised/main.pdf`, 10 pages; 158,755 bytes. Build used `SOURCE_DATE_EPOCH=1796089386` (the `c85acfc` commit timestamp).
-- Revised PDF SHA-256: `59314ae9ede43a775b030d99ff2a1f57e08284c89057d59055cadc3c3acc1154`
+- Revised PDF: `_readable/revised/main.pdf`, 10 pages; 158,710 bytes. Build used `SOURCE_DATE_EPOCH=1796089386` (the `c85acfc` commit timestamp).
+- Revised PDF SHA-256: `b962f4dc995c2d53bd3eca880853ed2dd66caf5cfd60b3f94dac9d4a59423ec`
 - The revised PDF is kept under `_readable/`, not added as a release artifact because this repository does not track a manuscript PDF.
 
 ## Theorem-like statement verbatim check

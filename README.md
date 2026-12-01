@@ -1,4 +1,20 @@
 # A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model
+## In brief
+
+Local lattice vibrations can attract electrons, but that alone does not show whether pairs remain correlated across a lattice. For spinful electrons on square tori, this paper proves an exponential upper bound on equal-time correlations between on-site pairs when $U_{\rm eff}>0$ and $\beta t^2/U_{\rm eff}\le2^{-27}$; the constants are uniform over positive mode frequencies and finite mode counts. The theorem also gives a pair-temperature ceiling for translation-invariant canonical thermodynamic limits at interior densities, not a uniform finite-volume canonical bound. A nonlocal extension is proved only under exact weighted orthogonality at a common frequency, or separately within each equal-frequency group; a frequency-uniform result for generic summable nonlocal forces remains open.
+
+![Exponential upper bound on pair correlations versus graph distance.](paper/figures/pair_bound.png)
+
+*The curve is the analytical bound $B(d)=(240/59)(5/64)^d$ from Theorem 1 and Eq. `eq:bound-plot` in `paper/main.tex`; it is not a measurement. Source: the stated theorem and formula in `paper/main.tex`, plotted by `paper/figures/generate_figures.py`.*
+
+| Result | Conditions | Status |
+| --- | --- | --- |
+| Local pair decay, $|\langle\Delta_x^\dagger\Delta_y\rangle|\le(240/59)(5/64)^{d_\Lambda(x,y)}$ | Finite-volume grand-canonical spinful model; square tori with $M\ge4$; finitely many local modes; $U_{\rm eff}>0$, $\beta t^2/U_{\rm eff}\le2^{-27}$ | proved |
+| Pair-temperature ceiling | Same local-model hypotheses; translation-invariant canonical thermodynamic limits at $\rho\in(0,2)$ only | proved |
+| Orthogonal nonlocal reduction | Exact weighted Gram identity at one positive frequency, or separately within equal-frequency groups; total effective strength positive | proved |
+| Generic nonlocal bound | Frequency-uniform bound without the exact orthogonal reduction remains open; finite counterexamples refute only one factorization method | open |
+
+
 Research record: [A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model](https://supermatics.io/research/multimode-holstein-hubbard-pair-bound).
 
 Davis Rens  

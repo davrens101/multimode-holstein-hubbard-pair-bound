@@ -3,6 +3,8 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{tabularx}
 \newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
@@ -13,7 +15,11 @@
 \newcommand{\Deltaop}{\Delta}
 \newcommand{\Nodd}{N_{\mathrm{odd}}}
 \title{A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{\scriptsize Article DOI: \DOI{10.5281/zenodo.24384461}}
 \begin{document}
 \maketitle
@@ -22,7 +28,21 @@
 For spinful electrons on square tori, we prove an explicit strong-coupling bound on equal-time on-site pair correlations in a Holstein-Hubbard model with finitely many independent optical modes at each site. If $u=\sum_r F_r^2/K_r$ and $U_{\rm eff}=u-U_c>0$, then the bound is uniform in every positive mode frequency and holds when $\beta t^2/U_{\rm eff}\le 2^{-27}$. The correlation constants are $240/59$ and $5/64$, independent of the number of modes. The resulting pair-temperature ceiling is $k_B T_{\rm pair}\le 2^{27}t^2/U_{\rm eff}=2^{26}t^2/G$, where $G=U_{\rm eff}/2$. An oscillator-only unitary gives the same conclusion for nonlocal force rows with an exact common-frequency Gram identity, or group by group at equal frequencies. For general nonlocal forces, two finite examples show that the disjoint-support factorization used in the proof method can fail. They do not imply absence of pair decay by other methods.
 \end{abstract}
 
-\section{Model and theorem}
+\section{Overview}
+Pairs can be favored by local vibrations, but attraction alone does not establish whether pair correlations persist between distant sites. This paper asks whether equal-time, on-site pair correlations decay in a spinful-electron Holstein--Hubbard model when the effective attraction and temperature satisfy the stated strong-coupling condition.
+
+For a physicist or computational reader, this is a question about correlation, not merely energetic preference: an effective attraction in a Hamiltonian does not by itself say how an equal-time pair correlation behaves at large separation. Here separation is measured by nearest-neighbor steps on a torus, so the statement concerns a specific observable and geometry rather than a general claim about superconductivity.
+
+For square tori and any finite number of independent local optical modes, the theorem proves an explicit finite-volume bound on the pair correlation between distinct sites. The upper envelope has prefactor $240/59$ and is multiplied by $5/64$ for each additional lattice step. The constants are uniform over all positive mode frequencies and do not depend on the number of modes. This is a sufficient-condition result; it makes no claim outside its stated parameter regime.
+
+The proof controls the influence of the independent oscillators on electronic hopping histories; connected collections of hopping bonds then organize spatial decay. The resulting constants do not depend on the positive mode frequencies or the number of local modes. The plot after the theorem shows the exact analytical upper envelope, not data from a numerical calculation.
+\pagebreak
+
+The theorem also gives a pair-temperature ceiling for translation-invariant canonical thermodynamic limits at every interior density. This consequence is not a uniform finite-volume canonical bound. For nonlocal forces, an oscillator-coordinate rotation extends the result only when the weighted force-row Gram identity is exactly diagonal at a common frequency, or separately within each equal-frequency group.
+
+For generic summable nonlocal forces without that exact reduction, a frequency-uniform bound remains open. The finite examples establish failure of one product-factorization method, not failure of pair decay itself. The appendices retain the connected-bond expansion, oscillator-trace estimates, pressure transfer, and nonlocal witnesses. These claims concern the specified mathematical model, not measurements or material predictions.
+
+\section{Model and main theorem}
 Let $\Lambda_M=(\mathbb Z/M\mathbb Z)^2$, with $M\ge4$, nearest-neighbor graph distance $d_\Lambda$, and two fermion modes $c_{i\sigma}$ at each site. Set $n_i=n_{i\uparrow}+n_{i\downarrow}$, $q_i=n_i-1$, and $\Deltaop_i=c_{i\downarrow}c_{i\uparrow}$. In units with $\hbar=1$, take $R<\infty$ independent oscillators per site and the centered Hamiltonian
 \begin{align}
 H={}&-t\sum_{\langle ij\rangle,\sigma}
@@ -38,12 +58,19 @@ Here $[x_{jr},p_{ks}]=i\delta_{jk}\delta_{rs}$, $M_r,K_r>0$, $\Omega_r=\sqrt{K_r
  u=\sum_{r=1}^R\frac{F_r^2}{K_r},\qquad U_{\rm eff}=u-U_c,\qquad G=\frac{U_{\rm eff}}2.
 \]
 We write $\langle\cdot\rangle_{\beta,\Lambda_M}$ for the finite-volume grand-canonical state.
+The local couplings and nearest-neighbor hopping are sketched in Figure~\ref{fig:setup}.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.88\linewidth]{figures/holstein_setup.pdf}
+\caption{Schematic of the local multi-mode model. Electrons hop between nearest neighbors, and each site couples to a finite set of independent optical modes. The marked sites illustrate an on-site pair correlation. Source: model in Eq.~\eqref{eq:model} of \texttt{paper/main.tex}; schematic generated by \texttt{paper/figures/generate\_figures.py}, not simulation data.}
+\label{fig:setup}
+\end{figure}
 
 \begin{theorem}[Local multi-mode bound]\label{thm:local}
 Suppose $U_{\rm eff}>0$ and $\beta t^2/U_{\rm eff}\le2^{-27}$. For every $\beta>0$, every choice of the finite set of positive frequencies $\Omega_r$, all real $\mu$, and distinct $x,y\in\Lambda_M$,
 \[
 \left|\left\langle\Deltaop_x^\dagger\Deltaop_y\right\rangle_{\beta,\Lambda_M}\right|
-\le \frac{240}{59}\left(\frac5{64}\right)^{d_\Lambda(x,y)}.
+ \le \frac{240}{59}\left(\frac5{64}\right)^{d_\Lambda(x,y)}.
 \]
 The absolute row sum of the finite-volume on-site pair-correlation matrix is at most $512579/205379$. The estimates are independent of $R$, the mode couplings, and all positive frequencies, subject to the stated $U_{\rm eff}$. They transfer to translation-invariant canonical thermodynamic limits at every density $\rho\in(0,2)$, but are not uniform finite-volume canonical bounds. With $T_{\rm pair}$ defined by the onset of nonexponential thermodynamic correlations of the on-site fields $\Deltaop_x$,
 \[
@@ -52,7 +79,57 @@ The absolute row sum of the finite-volume on-site pair-correlation matrix is at 
 At one mode and $U_c=0$, this is exactly $2^{27}t^2/U$ with $U=F^2/K$, the bound in \emph{Strong-coupling suppression of electronic pair order in the Holstein model, uniformly in phonon frequency and without a hopping cutoff} \cite{strongcoupling}.
 \end{theorem}
 
-\section{Proof of the local bound}
+\paragraph{Proof sketch.} A Lang--Firsov transformation removes the local linear electron--oscillator coupling, leaving a positive oscillator influence factor bounded by one. A sum-of-squares estimate controls each hopping bond; connected bond sets then yield exponential spatial decay. A real-source pressure argument carries the estimate to translation-invariant canonical thermodynamic limits. Details and constants are in Appendix~\ref{app:local-proof}.
+For graph distance $d=d_\Lambda(x,y)\ge1$, the theorem's exact upper envelope is
+\begin{equation}\label{eq:bound-plot}
+B(d)=\frac{240}{59}\left(\frac5{64}\right)^d.
+\end{equation}
+Figure~\ref{fig:bound} plots this envelope at distances $d=1,\ldots,8$.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.78\linewidth]{figures/pair_bound.pdf}
+\caption{Equation~\eqref{eq:bound-plot} sampled at graph distances $d=1,\ldots,8$, for $U_{\rm eff}>0$ and $\beta t^2/U_{\rm eff}\le2^{-27}$. It plots the theorem's analytical upper bound, not a measurement. Source: Theorem~\ref{thm:local} in \texttt{paper/main.tex}; plot generated by \texttt{paper/figures/generate\_figures.py}.}
+\label{fig:bound}
+\end{figure}
+
+
+\section{An orthogonal reduction for nonlocal forces}
+A frequency-uniform bound for generic summable nonlocal forces without this reduction remains open.
+\begin{theorem}[Common-frequency orthogonal forces]\label{thm:orthogonal}
+Suppose all modes have the same frequency $\Omega>0$ and, on each finite square torus,
+\[
+ \sum_{j,r}\frac{f_r(i-j)f_r(k-j)}{K_r}=u\,\delta_{ik},\qquad u>U_c.
+\]
+Then Theorem~\ref{thm:local} holds with $U_{\rm eff}=u-U_c$ and $G=U_{\rm eff}/2$, although individual force rows may be nonlocal.
+\end{theorem}
+\paragraph{Proof sketch.} At a common frequency, the exact weighted Gram identity makes the site force vectors orthonormal. Rotating oscillator coordinates isolates one on-site bright mode per site and decouples the remaining modes; the local theorem then supplies the bound. For equal-frequency groups, the same reduction works group by group under each group's own identity and the total threshold. Details are in Appendix~\ref{app:orthogonal-proof}.
+\clearpage
+\section{Results at a glance}
+The main claims, their full conditions, status, and locations are collected in Table~\ref{tab:results}.
+\begin{table}[!htbp]
+\centering\small
+\caption{Main claims, conditions, status, and location.}
+\label{tab:results}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{0.48in}>{\raggedright\arraybackslash}p{0.82in}@{}}
+\hline
+Result & Conditions & Status & Location \\\hline
+\textbf{Local pair bound.} $|\langle\Deltaop_x^\dagger\Deltaop_y\rangle|\le\frac{240}{59}(\frac5{64})^{d_\Lambda(x,y)}$; row sum $\le512579/205379$. Uniform in the finite mode count $R$, mode couplings, and all $\Omega_r>0$.
+& Finite-volume grand-canonical spinful model on square tori with $M\ge4$; $R<\infty$ local modes with $f_r(d)=F_r\delta_{d,0}$, $F_r\in\mathbb R$, $M_r,K_r>0$, and $\Omega_r=\sqrt{K_r/M_r}>0$; $t\ge0$, $U_c\ge0$, $\mu\in\mathbb R$, $\beta>0$; $U_{\rm eff}=\sum_{r=1}^R F_r^2/K_r-U_c>0$, $\beta t^2/U_{\rm eff}\le2^{-27}$; distinct $x,y\in\Lambda_M$.
+& proved & Thm.~\ref{thm:local} \\\hline
+\textbf{Pair-temperature ceiling.} $k_BT_{\rm pair}\le2^{27}t^2/U_{\rm eff}$.
+& Same model and parameter hypotheses as the local-bound row above. The canonical transfer is for translation-invariant thermodynamic limits at every interior density $\rho\in(0,2)$ only; $T_{\rm pair}$ is the onset of nonexponential thermodynamic correlations of the on-site fields $\Deltaop_x$; no uniform finite-volume canonical bound is asserted.
+& proved & Thm.~\ref{thm:local} \\\hline
+\textbf{Orthogonal nonlocal bound.} The local pair bound holds with $U_{\rm eff}=u-U_c$.
+& Finite-mode spinful model on square tori with $M\ge4$; real force rows and $M_r,K_r>0$; all modes share $\Omega_r=\Omega>0$; on each torus, $\sum_{j,r}f_r(i-j)f_r(k-j)/K_r=u\delta_{ik}$ with $u>U_c$. Alternatively, each equal-frequency group $g$ has $\Omega_r=\Omega_g>0$ for $r\in g$ and separately satisfies $\sum_{j,r\in g}f_r(i-j)f_r(k-j)/K_r=u_g\delta_{ik}$ with $u_g\ge0$ and $\sum_g u_g>U_c$. In either case require $t\ge0$, $U_c\ge0$, $\mu\in\mathbb R$, $\beta>0$, distinct $x,y$, and $\beta t^2/U_{\rm eff}\le2^{-27}$, using $U_{\rm eff}=u-U_c$ in the first case and $U_{\rm eff}=\sum_g u_g-U_c$ in the group case.
+& proved & Thm.~\ref{thm:orthogonal}; App.~\ref{app:orthogonal-proof} \\\hline
+\textbf{Generic nonlocal bound.} A frequency-uniform pair bound without exact orthogonality has not been established.
+& General summable nonlocal force rows outside the exact common-frequency or per-equal-frequency-group Gram identities; the finite witnesses show failure of one product-factorization method only.
+& open & App.~\ref{app:open-questions} \\\hline
+\end{tabularx}
+\end{table}
+\clearpage
+\appendix
+\section{Proof of the local bound}\label{app:local-proof}
 The argument follows the connected-bond expansion and the real-source transfer developed for the single-mode Holstein result \cite{strongcoupling} and its on-site Hubbard extension \cite{hubbardholstein}. We give the changes and the constants needed here. Specifically, we use the corrected chronological trace identity for a harmonic oscillator, the hard-core polymer tree bound and its deletion estimate, and the real-source pressure-to-canonical argument of those papers. The mode-by-mode trace, local atomic estimates, edge inequality, activity bounds, and source constants are established below; no nonlocal factorization is imported.
 
 \subsection{Atomic reduction and oscillator trace}
@@ -130,21 +207,12 @@ For canonical transfer, use the two pair-source labels per marked displacement f
 \]
 These estimates are uniform in volume and chemical potential. The established real-source free-energy and Legendre transfer then gives the same pair bound in translation-invariant canonical thermodynamic limits at each interior density. It does not assert a finite-volume canonical bound at fixed particle number. Since the theorem excludes nonexponential pair correlations whenever $k_BT\ge2^{27}t^2/U_{\rm eff}$, its temperature statement follows.
 
-\section{An orthogonal reduction for nonlocal forces}
+\section{Proof and grouped extension for orthogonal forces}\label{app:orthogonal-proof}
 For general translation-invariant forces define the static Gram interaction
 \[
  U_{ik}=\sum_{j,r}\frac{f_r(i-j)f_r(k-j)}{K_r}.
 \]
 The common-frequency case admits a precise exception to the generic nonlocal difficulty.
-
-\begin{theorem}[Common-frequency orthogonal forces]\label{thm:orthogonal}
-Suppose all modes have the same frequency $\Omega>0$ and, on each finite square torus,
-\[
- \sum_{j,r}\frac{f_r(i-j)f_r(k-j)}{K_r}=u\,\delta_{ik},\qquad u>U_c.
-\]
-Then Theorem~\ref{thm:local} holds with $U_{\rm eff}=u-U_c$ and $G=U_{\rm eff}/2$, although individual force rows may be nonlocal.
-\end{theorem}
-
 \begin{proof}
 Set $Q_{jr}=\sqrt{M_r\Omega}\,x_{jr}$ and $P_{jr}=p_{jr}/\sqrt{M_r\Omega}$. They are canonical coordinates and the oscillator Hamiltonian is $\frac{\Omega}{2}\sum_{j,r}(P_{jr}^2+Q_{jr}^2)$. The vectors
 \[
@@ -152,14 +220,14 @@ Set $Q_{jr}=\sqrt{M_r\Omega}\,x_{jr}$ and $P_{jr}=p_{jr}/\sqrt{M_r\Omega}$. They
 \]
 are orthonormal by the Gram hypothesis. Complete them to a real orthonormal basis of the oscillator coordinate space, and apply the same orthogonal matrix to $Q$ and $P$. The transformation is implemented on oscillator wave functions by the unitary coordinate rotation $\psi(Q)\mapsto\psi(O^TQ)$; it acts trivially on the fermions. The oscillator energy is invariant, while the coupled term becomes $\sum_i\sqrt{\Omega u}\,q_iQ'_i$. Thus there is one bright oscillator per site, with coupling strength $2g_0^2/\Omega=u$ for $g_0=\sqrt{\Omega u/2}$ (equivalently effective local parameters $F'=u^{1/2}$ and $K'=1$), and the remaining dark oscillators decouple. The electronic hopping, Hubbard term, chemical potential, and pair observables are unchanged. Dark-mode traces cancel from normalized correlations, leaving exactly the local model of Theorem~\ref{thm:local}.
 \end{proof}
-
 If modes are partitioned into equal-frequency groups indexed by $g$, the same rotation can be performed within each group whenever
 \[
  \sum_{j,r\in g}\frac{f_r(i-j)f_r(k-j)}{K_r}=u_g\delta_{ik},\qquad u_g\ge0.
 \]
 There is then one on-site bright mode for each nonzero group, with frequency $\Omega_g$ and coupling strength $u_g$. The local theorem applies with $u=\sum_g u_g$ whenever $u>U_c$. It is not enough for only the total static Gram matrix to be diagonal when frequencies differ: rotations mixing unequal frequencies do not preserve the oscillator Hamiltonian. For example, on a four-cycle the rows $f_1=(1,1/8,0,0)$ and $f_2=(1,-1/8,0,0)$, with $K_1=K_2=1$ and $\Omega_1=1$, $\Omega_2=3$, cancel the total static nearest-neighbor Gram entries but have a nonzero dynamic cross exponent.
 
-\section{What fails for general nonlocal forces}
+
+\section{What fails for general nonlocal forces}\label{app:nonlocal-witness}
 The nonlocal Lang-Firsov transformation remains valid. For a closed trajectory, the oscillator trace is a Gaussian with nonnegative action and hence remains at most one. However, disjoint electronic supports can act on common oscillators, and the off-diagonal terms $U_{ik}$ couple their atomic weights. The product reference required to write the partition function as a gas of independent connected physical-support activities is then absent. The examples below show failure of that particular factorization even under a diagonal-dominance condition; neither is a no-go result for the model or for other expansions.
 
 \subsection{Electronic reference witness}
@@ -186,11 +254,10 @@ the exact Gaussian cross term is
 \end{align*}
 Here $g_\Omega(3/5)=g_\Omega(2/5)$ and $g_\Omega$ decreases on $[0,1/2]$. Hence $P_{02}>P_0P_2$ for disjoint supports. The replay independently evaluates the chronological oscillator traces with outward intervals. Together the two examples isolate failures of the electronic product reference and the finite-frequency oscillator factorization. They do not establish that generic nonlocal pair correlations fail to decay.
 
-\section{Computer-assisted checks and unresolved questions}
+\section{Computer-assisted checks and unresolved questions}\label{app:open-questions}
 The accompanying supplement contains \texttt{replay.py}, a deterministic replay of the finite checks. It uses exact rational arithmetic for rational matrices and algebraic witnesses, and 70-digit outward intervals for matrix exponentials. The interval exponential uses a Taylor sum with an induced one-norm remainder bound added to each entry. The replay checks centering and Gram identities, torus folding, the electronic and oscillator factorization witnesses, the orthogonal-kernel example, the atomic parity bound, CAR bond algebra, the bond sum-of-squares coefficient, and the cap, cluster, source, and row-sum constants. Its guarded-mutation mode checks that all 20 altered variants are rejected. The expected process exit status is zero for both the base replay and the complete mutation run; each deliberately altered child must itself exit with status one and its expected rejection prefix. These finite calculations do not formalize the infinite-oscillator trace identity, the graph-general cluster expansion, or the canonical pressure argument, which remain analytic parts of the proof.
 
 A frequency-uniform pair bound for generic summable nonlocal forces, including kernels with small off-diagonal row sum but without an exact orthogonal reduction, remains unresolved. The present examples obstruct one product-factorization method only. A nonproduct reference or a different resummation could still establish such a bound.
-
 \section*{Supporting material and disclosure}
 % DOI-SUPP: 10.5281/zenodo.24384463.
 The finite replay and its run instructions are in the accompanying supplement. Supplement DOI: \DOI{10.5281/zenodo.24384463}. AI agents generated the proofs, code, and drafts under D. Rens' direction. Independent reviews were performed by separate AI agents. This preprint has not been peer reviewed.

@@ -8,7 +8,7 @@ Local lattice vibrations can attract electrons, but that alone does not show whe
 *The curve is the analytical bound $B(d)=(240/59)(5/64)^d$ from Theorem 1 and Eq. `eq:bound-plot` in `paper/main.tex`; it is not a measurement. Source: the stated theorem and formula in `paper/main.tex`, plotted by `paper/figures/generate_figures.py`.*
 
 | Result | Conditions | Status |
-| --- | --- | --- |
+| :-- | :-- | :-- |
 | Local pair decay, $|\langle\Delta_x^\dagger\Delta_y\rangle|\le(240/59)(5/64)^{d_\Lambda(x,y)}$ | Finite-volume grand-canonical spinful model; square tori with $M\ge4$; finitely many local modes; $U_{\rm eff}>0$, $\beta t^2/U_{\rm eff}\le2^{-27}$ | proved |
 | Pair-temperature ceiling | Same local-model hypotheses; translation-invariant canonical thermodynamic limits at $\rho\in(0,2)$ only | proved |
 | Orthogonal nonlocal reduction | Exact weighted Gram identity at one positive frequency, or separately within equal-frequency groups; total effective strength positive | proved |

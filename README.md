@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/multimode-holstein-hubbard-pair-bound; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24384461>
+
 # A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model
 ## In brief
 

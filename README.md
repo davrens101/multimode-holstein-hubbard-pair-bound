@@ -1,5 +1,7 @@
 Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
 
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
+
 Zenodo: <https://doi.org/10.5281/zenodo.24384461>
 
 # A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model

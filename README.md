@@ -1,6 +1,6 @@
 # A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model
 
-Replay the finite checks for a pair bound uniform in the phonon frequencies of a multi-mode Holstein–Hubbard model.
+Replay the finite checks for a pair bound uniform in the phonon frequencies of a multi-mode Holstein-Hubbard model.
 
 **Preprint, sole author: Davis Rens.**
 

@@ -7,18 +7,18 @@ license: Apache-2.0
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: 'https://orcid.org/0000-0001-5839-5197'
 doi: 10.5281/zenodo.24384463
-url: https://supermatics.io/research/multimode-holstein-hubbard-pair-bound
-repository-code: 'https://github.com/SuperMatics-Inc/multimode-holstein-hubbard-pair-bound'
+url: https://doi.org/10.5281/zenodo.24384461
+repository-code: 'https://github.com/davrens101/multimode-holstein-hubbard-pair-bound'
 preferred-citation:
   type: article
   title: A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model
   authors:
     - family-names: Rens
       given-names: Davis
-      affiliation: SuperMatics Inc.
+      affiliation: SuperMatics (acquired 2026)
       orcid: 'https://orcid.org/0000-0001-5839-5197'
   doi: 10.5281/zenodo.24384461
   year: 2026

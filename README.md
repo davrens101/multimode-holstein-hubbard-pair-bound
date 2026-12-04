@@ -1,10 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24384461>
-
 # A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model
+
+Replay the finite checks for a pair bound uniform in the phonon frequencies of a multi-mode Holstein-Hubbard model.
+
+**Preprint, sole author: Davis Rens.**
+
+Quick check (see dependencies below): `python -B replay/replay.py`.
+
 ## In brief
 
 Local lattice vibrations can attract electrons, but that alone does not show whether pairs remain correlated across a lattice. For spinful electrons on square tori, this paper proves an exponential upper bound on equal-time correlations between on-site pairs when $U_{\rm eff}>0$ and $\beta t^2/U_{\rm eff}\le2^{-27}$; the constants are uniform over positive mode frequencies and finite mode counts. The theorem also gives a pair-temperature ceiling for translation-invariant canonical thermodynamic limits at interior densities, not a uniform finite-volume canonical bound. A nonlocal extension is proved only under exact weighted orthogonality at a common frequency, or separately within each equal-frequency group; a frequency-uniform result for generic summable nonlocal forces remains open.
@@ -59,3 +60,7 @@ AI agents generated the proofs, code, and drafts under D. Rens' direction. Indep
 ## Rights
 
 The manuscript text and bibliography in `paper/` are distributed under CC-BY-4.0 through the paper record. The replay code and this repository's software materials are distributed under Apache-2.0. The paper's license does not change the software license.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
+
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.

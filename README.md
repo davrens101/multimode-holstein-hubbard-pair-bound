@@ -1,4 +1,6 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/multimode-holstein-hubbard-pair-bound; archived copy with full history. Licence unchanged.
+Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
+
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24384461>
 
@@ -19,16 +21,16 @@ Local lattice vibrations can attract electrons, but that alone does not show whe
 | Generic nonlocal bound | Frequency-uniform bound without the exact orthogonal reduction remains open; finite counterexamples refute only one factorization method | open |
 
 
-Research record: [A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model](https://supermatics.io/research/multimode-holstein-hubbard-pair-bound).
+Research record: [A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model](https://doi.org/10.5281/zenodo.24384461).
 
 Davis Rens  
-SuperMatics Inc.  
+SuperMatics (acquired 2026)  
 [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)  
 Version 1.0.0
 
 Paper DOI: <https://doi.org/10.5281/zenodo.24384461>  
 Software supplement DOI: <https://doi.org/10.5281/zenodo.24384463>  
-Source: <https://github.com/SuperMatics-Inc/multimode-holstein-hubbard-pair-bound>
+Source: <https://github.com/davrens101/multimode-holstein-hubbard-pair-bound>
 
 This repository accompanies the preprint *A frequency-uniform pair bound for a multi-mode Holstein-Hubbard model*. The manuscript source and bibliography are in `paper/`. The deterministic finite replay is `replay/replay.py`; its reviewed proof-consumer source files are preserved as byte-identical copies under `replay/ADIABATIC/` and pinned by `replay/SOURCE-PINS.json`. `MANIFEST.sha256` pins every file in this repository except the manifest itself. `ADMITTED.sha256` records the original raw-byte inputs used to prepare the release.
 

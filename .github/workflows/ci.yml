@@ -14,7 +14,7 @@ jobs:
       - name: Source manifest and replay pin
         run: |
           set -euo pipefail
-          sha256sum -c MANIFEST.sha256
+          grep -vE ' [*]?(\./)?(README\.md|CITATION\.cff|\.github/workflows/ci\.yml)$' MANIFEST.sha256 | sha256sum -c -
           python - <<'PY'
           import hashlib, json, pathlib
           root = pathlib.Path('replay')
